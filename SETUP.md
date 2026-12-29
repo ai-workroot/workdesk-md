@@ -22,10 +22,9 @@ my-work/
 ├── AGENTS.md          Rules shared by every project
 ├── CLAUDE.md          Points Claude Code to the same rules
 ├── ME.md              Who you are and how you like to work
-├── INDEX.md           One summary per project
+├── INDEX.md           What each project is for
 ├── .gitignore         What stays out of Git
 ├── template/          Starting files for new projects
-├── reviews/           Weekly reviews (created when needed)
 └── projects/
     ├── daily/         Small, one-off tasks; there from the start
     └── <project>/
@@ -34,7 +33,6 @@ my-work/
         ├── HANDOFF.md     Where things stand and what comes next
         ├── INDEX.md       One summary per saved item
         ├── decisions.md   What was decided and why (created when needed)
-        ├── LOG.md         What was finished, by date (created when needed)
         ├── notes/         What you learned (created when needed)
         ├── materials/     Source material, such as meeting notes (created when needed)
         ├── outputs/       What you made, drafts included (created when needed)
@@ -52,7 +50,7 @@ Open the folder, start whichever agent you like, and say what you want. Your own
 | Do a small, one-off task | `projects/daily` | Just ask |
 | Find earlier work | any project, or `my-work` | Have I dealt with ... before? |
 | Stop for now | the current project | Wrap up |
-| Review the week | `my-work` | Weekly review |
+| Look back | `my-work` | What did I get done in March? |
 | Turn a small task into a project | `my-work` | Turn ... in daily into a project |
 
 Three habits make it work:
@@ -79,8 +77,8 @@ Git is optional. Without it, the workdesk works on one computer and has no versi
 
 ## 4. Limits
 
-- The rules are instructions, not enforcement. Agents sometimes miss one. "Wrap up" and the weekly review catch most of what slips through.
-- Some agents ask for permission to commit from inside a project folder. If a commit is skipped, the weekly review picks it up.
+- The rules are instructions, not enforcement. Agents sometimes miss one. Saying "wrap up" catches most of what slips through.
+- Some agents ask for permission to commit from inside a project folder. If a commit is skipped, commit later from `my-work`.
 - Slides and images can't be searched by content. Finding them depends on their summaries.
 - An index with hundreds of entries gets slow to read. Split it by topic or year.
 
@@ -103,12 +101,9 @@ Git is optional. Without it, the workdesk works on one computer and has no versi
 - If the folder exists and is not empty, **stop and tell the user**. Don't overwrite or merge.
 - If the location is inside another Git repository, or a parent folder contains `AGENTS.md` or `CLAUDE.md`, explain that those rules may mix with the workdesk's. Suggest another location and let the user decide.
 
-**Step 2: Get to know the user.** Ask both questions together. The user can skip either one.
+**Step 2: Get to know the user.** Invite the user to say anything they want every agent to know about them, such as what they do and how they like to work. It can be one line, a full page, or nothing.
 
-1. What is your role, and what do you mainly use AI for?
-2. How should the agent communicate and work with you?
-
-**Step 3: Create the files.** Create the 13 files under "File contents". Fill in `ME.md` from the answers in Step 2. Write only what the user said. Leave unanswered items blank.
+**Step 3: Create the files.** Create the 13 files under "File contents". Put what the user said in Step 2 into `ME.md`, in their own words. Don't add to it or restructure it.
 
 **Step 4: Set up Git, if the user wants it.** Git is optional. If it is installed and the user hasn't declined, run `git init` in the workdesk folder and commit all files with the message `init: WorkDesk-MD v1.0`. If Git is not installed or the user doesn't want it, skip this step and mention that there will be no version history or sync. If Git has no identity configured or lacks permission, tell the user how to fix it. Don't change the global Git configuration.
 
@@ -134,7 +129,7 @@ Reply and write in the language I use, but keep the workdesk's file names, folde
 1. Read ME.md in the root.
 2. Inside a project, read its HANDOFF.md and tell me briefly where things stand and what comes next. If several tasks are unfinished, let me choose.
 3. If the handoff doesn't match the files, tell me what differs and correct it.
-4. Use the root only for creating projects, searching across projects, and reviews.
+4. Use the root only for creating projects, searching across projects, and looking back.
 
 ## Finding things
 1. Check this project's INDEX.md, then the root INDEX.md and projects/*/INDEX.md. Pick files by their summaries and open them. If that finds nothing, search the full text of projects/.
@@ -158,22 +153,16 @@ HANDOFF.md holds only the current state: where things stand, what comes next, wh
 Give each task its own section and edit only yours. Update it after each stage of work, not just at the end. Remove finished tasks.
 
 ## When I say "wrap up"
-1. Update HANDOFF.md. If something was finished, add one dated line to LOG.md.
+1. Update HANDOFF.md.
 2. Make sure every saved file is in INDEX.md.
 3. Tell me what was added and changed.
-4. If the workdesk uses Git, commit only this project's changes, and ask before pushing. If you can't commit, just tell me. The weekly review will pick it up.
+4. If the workdesk uses Git, commit only this project's changes, and ask before pushing. If you can't commit, just tell me.
 
 ## When I ask for a new project
 1. Ask about the goal and any special requirements, unless they are already clear.
-2. Copy all of template/ to projects/<project>/, fill in its AGENTS.md, and add it to the root INDEX.md.
+2. Copy all of template/ to projects/<project>/, fill in its AGENTS.md, and add one line about its purpose to the root INDEX.md.
 3. If it started in projects/daily/, move the related files and clear their entries there.
 4. Remind me to exit and start again inside the project folder.
-
-## When I say "weekly review"
-1. Read this week's changes in every project. Write a short review in reviews/: what was finished, what was decided, and what is stuck.
-2. Fill gaps in the indexes and update the root INDEX.md.
-3. For each item in projects/daily/, suggest whether to make it a project, move it, delete it, or leave it. Don't act until I confirm.
-4. If the workdesk uses Git, list uncommitted changes and commit them once I agree.
 
 ## Safety
 1. Never write passwords, keys, or customers' personal data to any file. Leave them out of source material too.
@@ -191,24 +180,19 @@ Give each task its own section and edit only yours. Update it after each stage o
 
 ### File: `ME.md`
 
-This is the only file to fill in from the user's answers. Keep the heading and labels:
+This is the user's own file. Start with this heading and put their words below it. There is no set format or length. If they said nothing, leave only the heading.
 
 ```markdown
 # About me
-- Role:
-- Communication:
-- Working style:
 ```
-
-"Role" covers who the user is and what they mainly use AI for. "Communication" is how to talk to them. "Working style" is how to work with them.
 
 ### File: `INDEX.md`
 
 ```markdown
 # Workdesk index
-| Project | Status | Summary | Location |
-|---|---|---|---|
-| daily | permanent | Small, one-off tasks | `projects/daily/` |
+| Project | What it is for | Location |
+|---|---|---|
+| daily | Small, one-off tasks | `projects/daily/` |
 ```
 
 ### File: `.gitignore`
@@ -262,7 +246,7 @@ Nothing in progress.
 - Goal: handle small, one-off tasks.
 - Put each task's files in outputs/<date-task>/.
 - Write to HANDOFF.md only when something is left unfinished.
-- I decide what becomes a project and what gets cleaned up. Suggest it only in the weekly review.
+- I decide what becomes a project and what gets cleaned up. Don't suggest it unless I ask.
 ```
 
 ### File: `projects/daily/CLAUDE.md`

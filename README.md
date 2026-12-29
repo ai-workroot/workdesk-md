@@ -105,7 +105,7 @@ git clone https://github.com/ai-workroot/workdesk-md.git
 
 (The ZIP version is usually named `workdesk-md-main`, so change the path to match.)
 
-**3. Answer a few questions** about you and how you like to work. The agent does the rest.
+**3. Tell it about yourself**, as much or as little as you like. The agent does the rest.
 
 **4. Open an agent in `my-work`** and say *"Create a project for ..."* Then open an agent in the new project folder and start working.
 
@@ -126,7 +126,7 @@ If you use AI for something that lasts longer than one chat, a workdesk can help
 | **A developer** | Technical choices and investigations that don't belong in the code |
 | **Planning something at home** | Options, prices, and what everyone agreed on |
 
-Small things don't need a project. Put them in `daily`, which is there from the start, and say *"Weekly review"* now and then to tidy up.
+Small things don't need a project. Put them in `daily`, which is there from the start.
 
 ## How it works
 
@@ -134,7 +134,7 @@ Small things don't need a project. Put them in `daily`, which is there from the 
 my-work/
 ├── AGENTS.md          Rules shared by every project
 ├── ME.md              Who you are and how you like to work
-├── INDEX.md           One summary per project
+├── INDEX.md           What each project is for
 └── projects/
     ├── daily/         Small, one-off tasks
     └── team-offsite/
@@ -192,7 +192,7 @@ You need to be able to open a folder and start an agent in it. You don't need to
 Built-in memory is convenient, but it usually stays inside that one tool. These files are yours. You can read them, correct them, and use them with any agent.
 
 **Do agents always follow the rules?**
-No. Rules are instructions, not guarantees, and an agent will sometimes skip a step. Saying "wrap up" and doing a weekly review catch most gaps.
+No. Rules are instructions, not guarantees, and an agent will sometimes skip a step. Saying "wrap up" catches most gaps.
 
 **What if I forget to wrap up?**
 The handoff may be out of date. The next agent is told to compare it with the files, tell you what differs, and correct it.
