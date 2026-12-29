@@ -66,7 +66,13 @@ Three habits make it work:
 
 If you don't know where something belongs, use `daily`. You decide what becomes a project. The agent only makes suggestions during the weekly review.
 
+**Make each project your own.** A project's `AGENTS.md` holds the rules for that project only. Edit it yourself, or tell the agent, for example, "In this project, always give me three options." You can also use a different agent for each project, or switch agents halfway through.
+
+**Bring in earlier work.** Create a project, copy in the files you still need, and ask the agent to sort and index them. There is no need to move everything.
+
 ## 3. Sync and moving to another computer
+
+Git is optional. Without it, the workdesk still works on one computer, but you have no version history to go back to. The rest of this section assumes you use it.
 
 - The workdesk starts out on your computer only. To sync it, create a **private** remote repository and push to it.
 - On another computer, clone that repository, start any agent, and say "continue".
@@ -109,7 +115,7 @@ If you don't know where something belongs, use `daily`. You decide what becomes 
 
 **Step 3: Create the files.** Create the 13 files under "File contents". Fill in `ME.md` from the answers in Step 2. Write only what the user said. Leave unanswered items blank.
 
-**Step 4: Set up Git.** Run `git init` in the workdesk folder and commit all files with the message `init: WorkDesk-MD v1.0`. If Git is missing, has no identity configured, or lacks permission, tell the user how to fix it. Don't change the global Git configuration.
+**Step 4: Set up Git, if the user wants it.** Git is optional. If it is installed and the user hasn't declined, run `git init` in the workdesk folder and commit all files with the message `init: WorkDesk-MD v1.0`. If Git is not installed or the user doesn't want it, skip this step and mention that there will be no version history or sync. Git can be added later. If Git has no identity configured or lacks permission, tell the user how to fix it. Don't change the global Git configuration.
 
 **Step 5: Check the result.** Go through section 8 and report honestly.
 
@@ -179,7 +185,8 @@ Never write empty summaries such as "Notes about CSV problems".
 1. Update HANDOFF.md. If something was finished, add one line to LOG.md.
 2. Check notes/, materials/, and outputs/ for files missing from the index.
 3. List what was added and changed.
-4. Commit only this project's changes. If a remote repository is configured, ask whether to push.
+4. If the workdesk uses Git, commit only this project's changes. If a remote repository is configured, ask whether to push.
+   If it doesn't use Git, skip this without mentioning it.
 5. If you don't have permission to commit, just tell me it is not committed. Don't work around it or mention it in HANDOFF.md. The weekly review will pick it up.
 
 ## When I ask for a new project
@@ -201,7 +208,7 @@ Set its status to "finished" in the root INDEX.md and clear its HANDOFF.md. Leav
 2. Check the indexes for gaps. Update the summaries and statuses in the root INDEX.md.
 3. Go through projects/daily/ item by item and suggest what to do: make it a project, move it to an existing project, delete it, or leave it.
    Give only suggestions and reasons. I decide. Don't touch anything I haven't confirmed.
-4. List all uncommitted changes and commit them once I agree.
+4. If the workdesk uses Git, list all uncommitted changes and commit them once I agree.
 
 ## Reusable ways of working
 The second time we do the same kind of task, offer to save the process as skills/<name>/SKILL.md.
@@ -335,7 +342,7 @@ Check every item. Fix what doesn't match, then report.
 - [ ] The 12 files other than `ME.md` have been read back and match section 7 exactly.
 - [ ] `ME.md` contains nothing the user didn't say.
 - [ ] `skills/`, `reviews/`, `notes/`, and other "created when needed" folders don't exist yet.
-- [ ] Everything is committed to Git. If not, the reason is reported.
+- [ ] Everything is committed to Git, or Git was skipped and the user knows what that means.
 - [ ] Nothing outside the workdesk folder was changed.
 
 ## 9. Upgrading an existing workdesk
