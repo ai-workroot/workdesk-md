@@ -1,22 +1,60 @@
 # WorkDesk-MD
 
-### Your AI agent forgets. Your files don't.
+### AI agents come and go. Your work should stay with you.
 
-WorkDesk-MD is a personal workspace for everything you do with AI agents. Your progress, decisions, and knowledge live in one folder of plain Markdown, so **any agent can pick up where the last one stopped**.
+WorkDesk-MD is a very simple way to keep what you do with AI: your progress, your decisions, and what you learn. It is **one folder of plain text files** that any AI agent can read and continue.
 
-No app. No database. No plugin. Give one document to your agent and it sets everything up.
+There is nothing to install. Give one document to your agent, and it sets everything up.
 
-**[Get started](#get-started)** · [See it work](#see-it-work) · [What it solves](#what-it-solves) · [How it works](#how-it-works) · [FAQ](#faq)
+**[The problem](#the-problem)** · [The simple answer](#the-simple-answer) · [See it work](#see-it-work) · [Get started](#get-started) · [FAQ](#faq)
 
 ---
 
+## The problem
+
+AI agents have become very good at doing work. They write, research, plan, analyze, and code.
+
+But most of that work disappears when the session ends.
+
+The document may still be there. What gets lost is everything around it:
+
+- What were we trying to do?
+- Where did we stop, and what comes next?
+- What did we decide, and **why**?
+- What did we already try that didn't work?
+- What did we learn that would help next time?
+
+So you explain it all again tomorrow. You solve the same problem twice. You find an old plan and can't remember the reasons behind it. And if you change to another AI tool, you leave your history behind.
+
+**The more you use AI, the more this costs you.** A year of working with agents should leave you with a year of knowledge, not hundreds of forgotten chats.
+
+That knowledge shouldn't belong to one agent, one model, or one company. It should belong to you.
+
+## The simple answer
+
+**Keep the memory in your own files, not in the agent.**
+
+That is the whole idea. WorkDesk-MD is a folder, a few text files, and a set of rules that tell any agent how to keep good records for you.
+
+In daily use, there are three things to say:
+
+| Say | What happens |
+|---|---|
+| **"Create a project for ..."** | You get a new folder that already follows your rules |
+| **"Wrap up"** | The agent saves where things stand, what was decided, and what was learned |
+| **"Continue"** | Any agent, on any day, picks up from there |
+
+You can say them in your own words and your own language.
+
+**What you don't need:** an app, an account, a database, a plugin, a command-line tool, or any code. The complete setup is 13 small text files. You can open, read, and change every one of them.
+
 ## See it work
 
-You are planning a team offsite with one agent. You tell it:
+You are planning a team offsite with one agent:
 
 > The lake house is fully booked in May, so that's out. The city loft is free and has the projector we need. Let's go with the loft. Catering is still open. **Wrap up.**
 
-The agent updates a short file called `HANDOFF.md`:
+The agent updates a short handoff file:
 
 ```markdown
 ## Venue
@@ -27,10 +65,9 @@ The agent updates a short file called `HANDOFF.md`:
 ## Catering
 - Where things stand: Open, nothing chosen.
 - Next: Put together two options with costs for 20 people.
-- Watch out: 1800 USD is left after the venue (90 USD per person), and it must cover catering and everything else.
 ```
 
-The next day you open **a different agent** in the same folder and type one word:
+The next day, you open **a different agent** in the same folder:
 
 > **Continue**
 
@@ -40,7 +77,7 @@ The next day you open **a different agent** in the same folder and type one word
 >
 > Which should we tackle first?
 
-Later, while working on **something else entirely**, you ask:
+Later, while working on **something else**, you ask:
 
 > **Why did we pick the city loft for the offsite?**
 
@@ -52,27 +89,11 @@ The second agent never saw the first conversation. Everything it needed was in t
 
 <sub>From a real test with made-up data. Pi did the first step and Codex did the other two. Shortened slightly.</sub>
 
-## What it solves
-
-If you work with AI agents every day, you will know most of these:
-
-| The problem | What WorkDesk-MD does |
-|---|---|
-| **"Where were we?"** Every new session starts from zero. | Each project has a handoff: where things stand, what comes next, and what didn't work. |
-| **"I've told you this before."** You repeat the same instructions in every folder. | Shared rules and your preferences are written once and apply to every project. |
-| **"I know I solved this already."** Useful answers are buried in old chats. | Conclusions are saved with short summaries, so any project can find them. |
-| **"Why did we decide that?"** The plan survived, but the reasoning didn't. | Decisions are saved with the options and reasons. Reversed ones stay on record. |
-| **"I'd have to start over."** Your history is stuck inside one tool. | It's all plain files. Use a different agent for each project, or switch halfway through. |
-| **"This project is different."** One set of instructions doesn't suit everything. | Each project can have its own rules on top of the shared ones. |
-| **"Where did I put that?"** Small tasks leave files everywhere. | One-off work goes in `daily`, and a weekly review helps you tidy it up. |
-
-The result is that your work adds up. The knowledge you build this month is there next month, whichever agent you use by then.
-
 ## Get started
 
-You need an AI agent that can read and write files on your computer. Git is optional, but recommended for history and sync.
+You need an AI agent that can read and write files on your computer, such as Codex, Claude Code, or Pi. ([What has been tested](#faq))
 
-**1. Download this repository** into the folder where your workdesk should live. Choose **Code > Download ZIP** and unzip it, or run:
+**1. Download this repository** into the folder where you want to keep your work. Choose **Code > Download ZIP** and unzip it, or run:
 
 ```bash
 git clone https://github.com/ai-workroot/workdesk-md.git
@@ -84,30 +105,38 @@ git clone https://github.com/ai-workroot/workdesk-md.git
 
 (The ZIP version is usually named `workdesk-md-main`, so change the path to match.)
 
-**3. Answer a few questions** about your role and how you like to work. The agent creates 13 small files and checks them.
+**3. Answer a few questions** about you and how you like to work. The agent does the rest.
 
-**4. Start your first project.** Open an agent in `my-work` and say:
-
-> Create a project for planning our team offsite
-
-Then open an agent in the new project folder and get to work. When you stop, say **"Wrap up"**. When you come back, say **"Continue"**.
-
-That's all you need to remember. You can use your own words, in your own language.
+**4. Open an agent in `my-work`** and say *"Create a project for ..."* Then open an agent in the new project folder and start working.
 
 > [!TIP]
 > Download the file instead of sending your agent a link. Some agents summarize web pages, and the rules need to be copied word for word.
 
-## How it works
+## Useful for any kind of work
 
-**Keep the memory in files, not in the agent.** Everything follows from that.
+If you use AI for something that lasts longer than one chat, a workdesk can help:
+
+| If you are | Your workdesk can keep |
+|---|---|
+| **A manager** | Plans, decisions, and the reasons behind them |
+| **A student** | What you have learned, where you got stuck, and what to practice next |
+| **A researcher** | Sources, findings, and ideas you have already ruled out |
+| **A writer** | Drafts, style rules, and feedback |
+| **A consultant** | Separate context and rules for each client |
+| **A developer** | Technical choices and investigations that don't belong in the code |
+| **Planning something at home** | Options, prices, and what everyone agreed on |
+
+Small things don't need a project. Put them in `daily`, which is there from the start, and say *"Weekly review"* now and then to tidy up.
+
+## How it works
 
 ```text
 my-work/
-├── AGENTS.md          Shared rules for every project
+├── AGENTS.md          Rules shared by every project
 ├── ME.md              Who you are and how you like to work
 ├── INDEX.md           One summary per project
 └── projects/
-    ├── daily/         One-off tasks
+    ├── daily/         Small, one-off tasks
     └── team-offsite/
         ├── AGENTS.md      Rules for this project only
         ├── HANDOFF.md     Where things stand and what comes next
@@ -121,43 +150,30 @@ my-work/
 
 This is a simplified view. A new project starts with four files, and the rest appear when needed.
 
-**Rules come in layers.** Agents that support `AGENTS.md` load the shared rules and the project's own rules together. A project only says what is special about it:
+- **Any agent can continue.** Use a different one for each project, or switch halfway through. The state is in the files.
+- **Every project can be different.** Shared rules are written once. Each project adds its own, such as *"Let me try first, and give hints only when I'm stuck."*
+- **Your knowledge can be found again.** Each saved item has a short summary. The agent reads the summaries, picks the right file, and opens it. No vector database needed.
+- **You stay in charge.** The agent asks before deleting files or pushing to a remote repository. You decide what is worth keeping.
 
-| Project | Its own rules might say |
-|---|---|
-| Learning Python | Let me try first. Give hints only when I'm stuck. |
-| Choosing a vendor | Always compare at least three options, with costs. |
-| Writing a newsletter | Friendly tone, under 600 words. |
+The complete rules are in [SETUP.md](SETUP.md).
 
-**Finding things works by meaning.** The agent reads the one-line summaries, picks the right file, and opens it. Ask about "a spreadsheet full of question marks" and it can find your note on CSV encoding. No embeddings or vector database needed.
+## Why it is this simple
 
-**You stay in charge.** The agent keeps the records. It asks before deleting files or pushing to a remote repository, and you decide what becomes a project.
+I first tried to solve this problem with [AI Workroot](https://github.com/ai-workroot/ai-workroot). It is a fuller system with a command-line tool, a local database, search, and a protocol for agents. I still believe in the idea behind it: people should own the continuity of their work with AI.
 
-The complete rules are in [SETUP.md](SETUP.md). They are short enough to read in one sitting, and you can change any of them.
+But it was a lot to install and learn. When I looked at what I needed on an ordinary day, it came down to a few things: continue yesterday's work, find what I learned, remember why I decided something, and change agents freely.
 
-## How it compares
+A folder and a clear set of rules can do that. So I made WorkDesk-MD.
 
-| | Good for | What you may still miss |
+| | WorkDesk-MD | AI Workroot |
 |---|---|---|
-| **An agent's built-in memory** | Remembering preferences with no effort | It usually stays inside that one tool |
-| **An `AGENTS.md` in each folder** | Giving instructions | Progress, past decisions, and anything learned in other folders |
-| **A notes app** | Collecting and reading notes | Picking up unfinished work with an agent |
-| **RAG or a vector database** | Searching very large collections | Something simple to set up and look after |
-| **WorkDesk-MD** | Continuing work and building knowledge across projects and agents | Strict enforcement and very large collections |
+| **What it is** | Text files and rules | Installed software |
+| **To begin** | Give one document to your agent | Install it and register a folder |
+| **Continue work, keep decisions, find knowledge** | Yes | Yes |
+| **Best for** | Everyday work, for almost anyone | Larger collections, or stricter control over what is shown, kept, and forgotten |
+| **The trade-off** | Depends on the agent following the rules | More to install and learn |
 
-You can combine them. For example, the workdesk is an ordinary folder of Markdown, so you can also open it in a notes app such as Obsidian.
-
-### What about AI Workroot?
-
-I also made [AI Workroot](https://github.com/ai-workroot/ai-workroot), a fuller system built on the same belief: your work should belong to you, not to any one agent. It adds a command-line tool, a local database, ranked search, and built-in controls for what is remembered or forgotten.
-
-It can do more, but there is more to install and learn. I made WorkDesk-MD because a folder and a good set of rules are enough for a lot of everyday work. **Start here.** Look at AI Workroot if you outgrow it.
-
-## Who it's for
-
-Anyone who works with AI agents regularly and wants the results to last: managers, product people, researchers, writers, consultants, students, developers.
-
-It is not meant for managing a codebase, which should keep its own repository and workflow. It is also not a shared team wiki. Each person has their own workdesk.
+**Start with WorkDesk-MD.** It works on its own, and for many people it will be enough.
 
 ## FAQ
 
@@ -170,44 +186,40 @@ It is not meant for managing a codebase, which should keep its own repository an
 | Claude Code | Files for it are included, but it has not been tested yet |
 | Others | Should work if they read `AGENTS.md` from parent folders. If not, ask the agent to read the root `AGENTS.md` first |
 
+**Do I need to be technical?**
+You need to be able to open a folder and start an agent in it. You don't need to write code or know Markdown. Git is optional.
+
+**My agent already has memory. Why do I need this?**
+Built-in memory is convenient, but it usually stays inside that one tool. These files are yours. You can read them, correct them, and use them with any agent.
+
 **Do agents always follow the rules?**
-No. Rules are instructions, not guarantees, and an agent will sometimes skip a step. That is why handoffs are updated during the work, and why "wrap up" and the weekly review check for gaps.
+No. Rules are instructions, not guarantees, and an agent will sometimes skip a step. Saying "wrap up" and doing a weekly review catch most gaps.
 
 **What if I forget to wrap up?**
-The handoff may be slightly out of date. The next agent is told to compare it with the files, tell you what differs, and correct it.
+The handoff may be out of date. The next agent is told to compare it with the files, tell you what differs, and correct it.
 
 **Can I bring in work I already have?**
-Yes. Create a project, copy in the files you still need, and ask the agent to sort and index them. You don't have to move everything.
+Yes. Create a project, copy in the files you still need, and ask the agent to sort and index them.
 
-**How do I use it on two computers?**
-Put your workdesk in a **private** Git repository. Pull before you start and push when you finish.
+**How do I use it on two computers, or keep a history?**
+Use Git with a **private** repository. Pull before you start and push when you finish.
 
 **Is my data private?**
 The files stay in your folder unless you sync them. Your agent may still send what it reads to its model provider, as it does with any other file. Don't store passwords, keys, or customers' personal data. For company work, use a place your company allows.
 
-**Will it slow down as it grows?**
-It has not been tested at large scale. Indexes with hundreds of entries will probably need to be split by topic or year.
+**What is it not for?**
+It doesn't replace a software project's repository and workflow, and it isn't a shared team wiki. It also hasn't been tested with very large collections.
 
 **How do I upgrade?**
-Download the new version and say: *"Follow workdesk-md/SETUP.md to upgrade my workdesk in ./my-work."* It replaces the shared rules and templates, asks about anything you changed in them, and leaves your own content alone.
-
-## Tested, not just written
-
-Agents were run through realistic situations, and the rules were changed when something broke:
-
-| What went wrong | What changed |
-|---|---|
-| After moving to another computer, a script needed for the next step was missing | Work in progress is now synced |
-| A reversed decision replaced the original | Both are kept, with the reason |
-| A draft appeared in the chat but was never saved | Anything the agent produces is saved as a file |
+Download the new version and say: *"Follow workdesk-md/SETUP.md to upgrade my workdesk in ./my-work."* Your own content is left alone.
 
 ## Contributing
 
-**Tell us what broke.** Say which agent you used, what you typed, what you expected, and what happened. Please remove private information first. Results from agents that haven't been tested yet are especially useful.
+The best way to help is to try it and **tell us what broke**: which agent you used, what you typed, what you expected, and what happened. Please remove private information first.
 
-New rules are welcome when they fix a problem someone actually had. The workdesk should stay small.
+New rules are welcome when they fix a problem someone actually had. Staying simple is the point.
 
-If WorkDesk-MD saves you from explaining yourself to an agent one more time, a star helps other people find it.
+If WorkDesk-MD saves you from explaining everything to an agent one more time, a star helps other people find it.
 
 ## License
 
