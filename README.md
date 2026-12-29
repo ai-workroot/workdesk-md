@@ -144,8 +144,7 @@ my-work/
         ├── decisions.md   What was decided and why
         ├── notes/         What you learned
         ├── materials/     Source material
-        ├── outputs/       Finished work
-        └── workspace/     Work in progress
+        └── outputs/       What you made, drafts included
 ```
 
 This is a simplified view. A new project starts with four files, and the rest appear when needed.
@@ -209,9 +208,6 @@ The files stay in your folder unless you sync them. Your agent may still send wh
 
 **What is it not for?**
 It doesn't replace a software project's repository and workflow, and it isn't a shared team wiki. It also hasn't been tested with very large collections.
-
-**How do I upgrade?**
-Download the new version and say: *"Follow workdesk-md/SETUP.md to upgrade my workdesk in ./my-work."* Your own content is left alone.
 
 ## Contributing
 
