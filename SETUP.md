@@ -34,8 +34,8 @@ my-work/
         ├── INDEX.md       One summary per saved item
         ├── decisions.md   What was decided and why (created when needed)
         ├── notes/         What you learned (created when needed)
-        ├── materials/     Source material, such as meeting notes (created when needed)
-        ├── outputs/       What you made, drafts included (created when needed)
+        ├── materials/     Input: files you provide, meeting notes (created when needed)
+        ├── outputs/       Output: what the agent made, drafts included (created when needed)
         └── tmp/           Throwaway files, not synced (created when needed)
 ```
 
@@ -124,6 +124,7 @@ Each heading is a path relative to the workdesk folder. The code block holds the
 The folder containing this file is the workdesk root, called "the root" below. "I" and "me" mean the owner of the workdesk.
 If instructions conflict, follow the project's own AGENTS.md first, then ME.md, then this file. The Safety section always applies.
 Reply and write in the language I use, but keep the workdesk's file names, folder names, and headings as they are. The phrases quoted below work in any wording or language.
+When you mention a file in a reply, make it a clickable link with its full absolute path: `[name](file:///full/path)`. If the terminal doesn't support links, give the plain absolute path. Inside saved files, keep paths relative.
 
 ## Starting work
 1. Read ME.md in the root.
@@ -139,8 +140,8 @@ Reply and write in the language I use, but keep the workdesk's file names, folde
 ## Saving things
 1. Save without asking each time. Create these folders as needed:
    - notes/: verified conclusions and anything I ask you to remember. No guesses
-   - materials/: source material, such as meeting notes, in its original wording
-   - outputs/: anything you make for me, such as a plan, draft, list, or script, however short or rough
+   - materials/: input, meaning anything I give you or you collect, such as files, documents, and meeting notes, kept in its original form
+   - outputs/: output, meaning anything you make for me, such as a plan, draft, list, or script, however short or rough
    - tmp/: throwaway files. It is not synced, so never point to it from a handoff or index
 2. Don't record one-off questions.
 3. Name files date-topic, for example 2027-01-08-csv-encoding.md. Update the existing file on a topic instead of creating a second one.
@@ -246,7 +247,7 @@ Nothing in progress.
 ```markdown
 # daily
 - Goal: handle small, one-off tasks.
-- Put each task's files in outputs/<date-task>/.
+- Inside materials/ and outputs/, group files by task in <date-task>/.
 - Write to HANDOFF.md only when something is left unfinished.
 - I decide what becomes a project and what gets cleaned up. Don't suggest it unless I ask.
 ```
