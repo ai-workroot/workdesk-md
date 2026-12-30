@@ -6,6 +6,8 @@ WorkDesk-MD is a very simple way to keep what you do with AI: your progress, you
 
 There is nothing to install. Give one document to your agent, and it sets everything up.
 
+**[See the one-page introduction](https://ai-workroot.github.io/workdesk-md/)**
+
 **[The problem](#the-problem)** · [The simple answer](#the-simple-answer) · [See it work](#see-it-work) · [Get started](#get-started) · [FAQ](#faq)
 
 ---
