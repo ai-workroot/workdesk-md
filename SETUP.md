@@ -22,7 +22,7 @@ my-work/
 ├── AGENTS.md          Rules shared by every project
 ├── CLAUDE.md          Points Claude Code to the same rules
 ├── ME.md              Who you are and how you like to work
-├── INDEX.md           What each project is for
+├── INDEX.md           What each project is for, and what to reuse everywhere
 ├── .gitignore         What stays out of Git
 ├── template/          Starting files for new projects
 └── projects/
@@ -49,6 +49,7 @@ Open the folder, start whichever agent you like, and say what you want. Your own
 | Pick up where you left off | the project folder | Continue |
 | Do a small, one-off task | `projects/daily` | Just ask |
 | Find earlier work | any project, or `my-work` | Have I dealt with ... before? |
+| Reuse something everywhere | the project it is in | Use this in all my projects |
 | Stop for now | the current project | Wrap up |
 | Look back | `my-work` | What did I get done in March? |
 | Turn a small task into a project | `my-work`, or any project | Turn ... in daily into a project |
@@ -127,7 +128,7 @@ Reply and write in the language I use, but keep the workdesk's file names, folde
 When you mention a file in a reply, make it a clickable link with its full absolute path: `[name](file:///full/path)`. If the terminal doesn't support links, give the plain absolute path. Inside saved files, keep paths relative.
 
 ## Starting work
-1. Read ME.md in the root.
+1. Read ME.md and INDEX.md in the root. When a task matches an entry under "Reusable across projects" in INDEX.md, open that file and follow it.
 2. Inside a project, read its HANDOFF.md and tell me briefly where things stand and what comes next. If several tasks are unfinished, let me choose.
 3. If the handoff doesn't match the files, tell me what differs and correct it.
 4. In the root, only create projects, search across projects, and look back. Do other work inside a project.
@@ -135,7 +136,7 @@ When you mention a file in a reply, make it a clickable link with its full absol
 ## Finding things
 1. Check this project's INDEX.md, then the root INDEX.md and projects/*/INDEX.md. Pick files by their summaries and open them. If that finds nothing, search the full text of projects/.
 2. When I may have dealt with something before, look without being asked. Give file paths. If you find nothing, say so.
-3. Treat other projects as read-only. To reuse something, copy it here and note where it came from.
+3. Treat other projects as read-only. To reuse something, copy it here and note where it came from. The exception is entries under "Reusable across projects" in the root INDEX.md: use them in place, without copying. When I ask to improve one, edit the original.
 
 ## Saving things
 1. Save without asking each time. Create these folders as needed:
@@ -148,6 +149,7 @@ When you mention a file in a reply, make it a clickable link with its full absol
 4. Whenever you save or change a file, update this project's INDEX.md. Summarize the actual content in one to three sentences, keeping names and technical terms. Never write empty summaries such as "Notes about CSV problems".
 5. Record each decision in decisions.md with its date, the options, and the reasons, and add it to INDEX.md. If it is reversed, add a new entry and keep the old one, marked "Reversed" with the reason. When any decision makes a saved file outdated, add a short status note at the top of that file and leave the rest as a record of that time. If files disagree, the latest decision in decisions.md wins.
 6. When I correct how you work, save it in ME.md if it applies everywhere, or in the project's AGENTS.md if it applies only there. Tell me where you saved it.
+7. When I say something should be used everywhere, add it to "Reusable across projects" in the root INDEX.md and keep the file where it is. If it looks reusable but I haven't said so, ask me. If the file is moved, renamed, or replaced, update the entry.
 
 ## Handoffs
 HANDOFF.md holds only the current state: where things stand, what comes next, what didn't work, and what I need to decide.
@@ -196,6 +198,10 @@ This is the user's own file. Start with this heading and put their words below i
 | Project | What it is for | Location |
 |---|---|---|
 | daily | Small, one-off tasks | `projects/daily/` |
+
+## Reusable across projects
+| When to use it | What it is | Location |
+|---|---|---|
 ```
 
 ### File: `.gitignore`

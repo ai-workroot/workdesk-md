@@ -134,7 +134,7 @@ Small things don't need a project. Put them in `daily`, which is there from the 
 my-work/
 ├── AGENTS.md          Rules shared by every project
 ├── ME.md              Who you are and how you like to work
-├── INDEX.md           What each project is for
+├── INDEX.md           What each project is for, and what to reuse everywhere
 └── projects/
     ├── daily/         Small, one-off tasks
     └── team-offsite/
