@@ -1,6 +1,6 @@
 # WorkDesk-MD Setup Guide
 
-Version: v1.0
+Version: v1.1
 
 This file sets up a personal workdesk: one folder of plain Markdown where AI agents do your work, remember where you left off, and find what you did before.
 
@@ -45,13 +45,13 @@ Open the folder, start whichever agent you like, and say what you want. Your own
 
 | You want to | Start the agent in | Say |
 |---|---|---|
-| Start something new | `my-work` | Create a project for ... |
+| Start something new | `my-work`, or any project | Create a project for ... |
 | Pick up where you left off | the project folder | Continue |
 | Do a small, one-off task | `projects/daily` | Just ask |
 | Find earlier work | any project, or `my-work` | Have I dealt with ... before? |
 | Stop for now | the current project | Wrap up |
 | Look back | `my-work` | What did I get done in March? |
-| Turn a small task into a project | `my-work` | Turn ... in daily into a project |
+| Turn a small task into a project | `my-work`, or any project | Turn ... in daily into a project |
 
 Three habits make it work:
 
@@ -105,7 +105,7 @@ Git is optional. Without it, the workdesk works on one computer and has no versi
 
 **Step 3: Create the files.** Create the 13 files under "File contents". Put what the user said in Step 2 into `ME.md`, in their own words. Don't add to it or restructure it.
 
-**Step 4: Set up Git, if the user wants it.** Git is optional. If it is installed and the user hasn't declined, run `git init` in the workdesk folder and commit all files with the message `init: WorkDesk-MD v1.0`. If Git is not installed or the user doesn't want it, skip this step and mention that there will be no version history or sync. If Git has no identity configured or lacks permission, tell the user how to fix it. Don't change the global Git configuration.
+**Step 4: Set up Git, if the user wants it.** Git is optional. If it is installed and the user hasn't declined, run `git init` in the workdesk folder and commit all files with the message `init: WorkDesk-MD v1.1`. If Git is not installed or the user doesn't want it, skip this step and mention that there will be no version history or sync. If Git has no identity configured or lacks permission, tell the user how to fix it. Don't change the global Git configuration.
 
 **Step 5: Check the result.** Go through section 8 and report honestly.
 
@@ -118,7 +118,7 @@ Each heading is a path relative to the workdesk folder. The code block holds the
 ### File: `AGENTS.md`
 
 ```markdown
-<!-- WorkDesk-MD v1.0. Shared rules. Keep personal preferences in ME.md. -->
+<!-- WorkDesk-MD v1.1. Shared rules. Keep personal preferences in ME.md. -->
 # Shared rules
 
 The folder containing this file is the workdesk root, called "the root" below. "I" and "me" mean the owner of the workdesk.
@@ -129,7 +129,7 @@ Reply and write in the language I use, but keep the workdesk's file names, folde
 1. Read ME.md in the root.
 2. Inside a project, read its HANDOFF.md and tell me briefly where things stand and what comes next. If several tasks are unfinished, let me choose.
 3. If the handoff doesn't match the files, tell me what differs and correct it.
-4. Use the root only for creating projects, searching across projects, and looking back.
+4. In the root, only create projects, search across projects, and look back. Do other work inside a project.
 
 ## Finding things
 1. Check this project's INDEX.md, then the root INDEX.md and projects/*/INDEX.md. Pick files by their summaries and open them. If that finds nothing, search the full text of projects/.
@@ -145,20 +145,22 @@ Reply and write in the language I use, but keep the workdesk's file names, folde
 2. Don't record one-off questions.
 3. Name files date-topic, for example 2027-01-08-csv-encoding.md. Update the existing file on a topic instead of creating a second one.
 4. Whenever you save or change a file, update this project's INDEX.md. Summarize the actual content in one to three sentences, keeping names and technical terms. Never write empty summaries such as "Notes about CSV problems".
-5. Record each decision in decisions.md with its date, the options, and the reasons, and add it to INDEX.md. If it is reversed, add a new entry and keep the old one, marked "Reversed" with the reason.
+5. Record each decision in decisions.md with its date, the options, and the reasons, and add it to INDEX.md. If it is reversed, add a new entry and keep the old one, marked "Reversed" with the reason. When any decision makes a saved file outdated, add a short status note at the top of that file and leave the rest as a record of that time. If files disagree, the latest decision in decisions.md wins.
 6. When I correct how you work, save it in ME.md if it applies everywhere, or in the project's AGENTS.md if it applies only there. Tell me where you saved it.
 
 ## Handoffs
 HANDOFF.md holds only the current state: where things stand, what comes next, what didn't work, and what I need to decide.
 Give each task its own section and edit only yours. Update it after each stage of work, not just at the end. Remove finished tasks.
+If the workdesk uses Git, commit once when a task is finished and removed from the handoff, not after every save. Include related changes to ME.md and other root files.
 
 ## When I say "wrap up"
 1. Update HANDOFF.md.
 2. Make sure every saved file is in INDEX.md.
 3. Tell me what was added and changed.
-4. If the workdesk uses Git, commit only this project's changes, and ask before pushing. If you can't commit, just tell me.
+4. If the workdesk uses Git, commit what is left from this project, along with related changes to ME.md and other root files, in one commit. Ask before pushing. If you can't commit, just tell me.
 
 ## When I ask for a new project
+You can do this from the root or from inside any project.
 1. Ask about the goal and any special requirements, unless they are already clear.
 2. Copy all of template/ to projects/<project>/, fill in its AGENTS.md, and add one line about its purpose to the root INDEX.md.
 3. If it started in projects/daily/, move the related files and clear their entries there.
