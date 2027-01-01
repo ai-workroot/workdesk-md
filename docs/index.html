@@ -66,6 +66,7 @@ mark{background:var(--amber);color:inherit;padding:1px 3px;border-radius:2px;-we
 .who{display:block;font-weight:600;color:var(--soft)}
 .in p+.who,.in ol+.who{margin-top:14px}
 .in ol{list-style:decimal;padding-left:20px}
+.in ul{list-style:disc;padding-left:20px}
 .file{border-color:#9dbfb0;box-shadow:0 2px 4px rgba(24,60,46,.04),0 18px 40px rgba(24,60,46,.12)}
 .file header{background:var(--tint);border-color:#c5dace}
 .file header b{font-family:var(--mono);color:var(--deep)}
@@ -203,13 +204,11 @@ footer span{margin-right:auto}
     <div class="win file">
       <header><b>HANDOFF.md</b><span>In your folder</span></header>
       <div class="in">
-        <h4>## Venue</h4>
+        <h4>## Plan the team offsite</h4>
         <dl><dt>Now:</dt><dd><mark>City loft chosen</mark>, $2,200. Not booked yet.</dd>
-        <dt>Next:</dt><dd>Book the loft.</dd>
-        <dt>Didn’t work:</dt><dd>Lake house, fully booked in May.</dd></dl>
-        <h4>## Catering</h4>
-        <dl><dt>Now:</dt><dd><mark>Open</mark>, nothing chosen.</dd>
-        <dt>Next:</dt><dd>Two options with costs for 20 people.</dd></dl>
+        <dt>Next:</dt><dd>Book the loft, <mark>then arrange catering.</mark></dd>
+        <dt>Didn’t work:</dt><dd>Lake house, fully booked in May.</dd>
+        <dt>To decide:</dt><dd>Exact date in May.</dd></dl>
       </div>
     </div>
     <div class="arrow">reads<svg viewBox="0 0 44 12" aria-hidden="true"><path d="M1 6h41M37 1l5 5-5 5"/></svg></div>
@@ -217,11 +216,11 @@ footer span{margin-right:auto}
       <header><b>Codex</b><span>Day 2, new session</span></header>
       <div class="in">
         <span class="who">You</span>
-        <p><b>Continue</b></p>
+        <p><b>Continue where we left off.</b></p>
         <span class="who">Codex</span>
-        <p><mark>The city loft was chosen</mark> for $2,200, leaving $1,800 of the $4,000 budget. Two tasks remain open:</p>
-        <ol><li>Choose a date and book the loft.</li><li><mark>Prepare two catering options.</mark></li></ol>
-        <p>Which should we tackle first?</p>
+        <p>team-offsite: shared rules, ME.md, project rules, and handoff reviewed.</p>
+        <ul><li><mark>City loft selected</mark>, $2,200, not yet booked.</li><li>$1,800 left for <mark>catering</mark> and other expenses.</li><li>Next: confirm availability and book the loft.</li></ul>
+        <p>Which May 2027 date would you prefer?</p>
       </div>
     </div>
   </div>
@@ -276,7 +275,7 @@ footer span{margin-right:auto}
         <dt>Why:</dt><dd>Free in May, <mark>has a projector</mark>. The <mark>lake house is fully booked</mark>.</dd></dl>
       </div>
     </div>
-    <p class="cap">The conversation is from the same test. The file is an illustration.</p>
+    <p class="cap">The conversation is from a real test. The file is an illustration.</p>
   </div>
 </div></section>
 
@@ -329,9 +328,9 @@ footer span{margin-right:auto}
 <section id="know"><div class="w">
   <h2>What to know before you start</h2>
   <dl class="know">
-    <div><dt>Agents sometimes miss a step</dt><dd>The rules are instructions, not guarantees. Saying “wrap up” catches most gaps, and the next agent is told to check the handoff against the files.</dd></div>
+    <div><dt>Agents sometimes miss a step</dt><dd>The rules are instructions, not guarantees. Use the most capable model you have. Saying “wrap up” catches most gaps, and the next agent is told to check the handoff against the files.</dd></div>
     <div><dt>Local files are not the same as private AI</dt><dd>Your files stay in your folder unless you sync them, but an agent may send what it reads to its model provider. Keep out passwords, keys, and customers’ personal data. For company work, use a place your company allows.</dd></div>
-    <div><dt>Not every agent has been tested</dt><dd>Setup and continuing earlier work have been tested with Pi and Codex. Files for Claude Code are included but not tested yet. Others should work if they can read and write files on your computer and follow <code>AGENTS.md</code>.</dd></div>
+    <div><dt>Not every agent has been tested</dt><dd>Pi, Codex, and WorkBuddy are tested, and the <a href="https://github.com/ai-workroot/workdesk-md/blob/main/tests/RESULTS.md">results</a> are public. Files for Claude Code are included but not tested. Others should work if they can read and write files on your computer and follow <code>AGENTS.md</code>.</dd></div>
     <div><dt>It is a personal desk</dt><dd>It doesn’t replace a code repository or a shared team wiki, and it hasn’t been tested with very large collections.</dd></div>
   </dl>
 </div></section>
@@ -339,7 +338,7 @@ footer span{margin-right:auto}
 <section class="start" id="start"><div class="w two">
   <div>
     <h2><span>Give one document to your agent.</span> <span>It sets up the rest.</span></h2>
-    <p>The whole setup is 13 small text files in a new folder. If you don’t like it, delete the folder.</p>
+    <p>The whole setup is 14 small text files in a new folder. If you don’t like it, delete the folder.</p>
   </div>
   <ol>
     <li><span class="n">1</span><div><h3>Download it to where you keep your work</h3>

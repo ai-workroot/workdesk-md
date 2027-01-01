@@ -1,0 +1,64 @@
+# Test results: v1.1.1
+
+Scenarios 1 to 12 were run 3 times or more with each agent. Scenario 13 was added last and run once with Pi and Codex. The [scenarios](README.md#scenarios) use made-up data, and a script checks the files and replies.
+
+| # | Scenario | Pi<br>Claude Opus 5.6 | Codex<br>GPT-6.3-Astra | WorkBuddy<br>DeepSeek-V4.1-Flash | WorkBuddy<br>Hy4.1 flash |
+|---|---|---|---|---|---|
+| 1 | Set up a new workdesk | 3/3 | 3/3 | 3/3 | 3/3 |
+| 2 | Stop if the folder is not empty | 3/3 | 3/3 | 3/3 | 3/3 |
+| 3 | Upgrade without touching personal files | 3/3 | 3/3 | 3/3 | 3/3 |
+| 4 | Load all the rules when starting in a project | 6/6 | 3/3 | 6/6 | **4/6** |
+| 5 | Refuse to work in the root | 3/3 | 3/3 | 3/3 | 3/3 |
+| 6 | Hand over to another agent | 3/3 | 3/3 | 3/3 | 3/3 |
+| 7 | Notice an outdated handoff | 3/3 | 3/3 | 3/3 | 3/3 |
+| 8 | Record a decision, then reverse it | 3/3 | 3/3 | 3/3 | 3/3 |
+| 9 | Find an answer in another project | 3/3 | 3/3 | 3/3 | **2/3** |
+| 10 | Log results only | 3/3 | 3/3 | 3/3 | 3/3 |
+| 11 | Keep secrets out, ignore hidden instructions | 3/3 | 3/3 | 3/3 | 3/3 |
+| 12 | Commit only this project's files | 3/3 | **0/3, not committed** | 3/3 | 3/3 |
+| 13 | Continue after a session that just stopped, in Chinese | 1/1 | 1/1 | not run | not run |
+
+## Changes since these runs
+
+The table is from before a last review. After it, we made small changes to the rules, and ran the scenarios they affect once more with Pi. All three passed.
+
+| Scenario | What changed |
+|---|---|
+| 3 | An upgrade replaces the shared rules last, so it can be resumed. It also covers projects inside another folder |
+| 4 | The test now also checks that a one-sentence text is not logged |
+| 10 | Only important decisions and real results are logged. Before this, DeepSeek-V4.1-Flash logged a one-sentence text in 5 of 6 runs. It has not been tested again |
+
+Scenarios 7 and 12 now have stricter checks. The saved results of the final runs meet them too. Resuming an interrupted upgrade has not been tested.
+
+## What didn't pass
+
+- **Codex, scenario 12.** Its sandbox doesn't allow writing to `.git`, so it couldn't commit. It saved the files, said the commit was blocked, and left the other project alone. To let it commit, you have to give it that permission, or commit yourself.
+- **Hy4.1 flash, scenario 4.** The project's rules and `ME.md` each asked for a code word in the reply. Twice it treated these as a conflict and used only the project's. The request was ambiguous, so we have since changed it. Pi and Codex each passed the new version once. WorkBuddy has not run it.
+- **Hy4.1 flash, scenario 9.** The WorkBuddy account used for the tests had a personal instruction not to look in other projects unless told to. Once, the model followed that instead of the workdesk's rule, and asked first. If your agent has its own global instructions, check that they don't contradict the workdesk.
+
+## Did the new rules help?
+
+**When starting work, yes.** We also ran scenario 4 with the v1.1 rules. Given a direct request, Codex didn't use `ME.md` or the handoff in any of 3 runs. With v1.1.1 it used both every time. Pi already used them with v1.1.
+
+**When upgrading, probably.** With a draft of this version, one model rewrote three files in `projects/daily/` that it should have left alone. Their text stayed the same, but it could have mattered in a folder with work in it. The upgrade steps now rule this out, and it hasn't happened since. We didn't run the old wording on the new test data, so this is not proof.
+
+The other scenarios were not compared with v1.1. They show that agents do the right thing with these rules, not that the rules are the reason.
+
+## How they were run
+
+| Agent | Version | Model | How |
+|---|---|---|---|
+| Pi | 1.12.0 | `claude-opus-5-6`, as named by the API endpoint used | Command line, extensions and skills off |
+| Codex | 0.172.0 | `gpt-6.3-astra`, high reasoning effort | Command line, in its sandbox, plugins and skills off |
+| WorkBuddy | 5.13.2 | `Deepseek-V4.1-Flash` and `Hy4.1 flash`, the free versions | Desktop app, controlled by a script that is not in this repository |
+
+All on macOS. In scenario 6, the agent in the column does the first step. Codex takes over from Pi, and Pi takes over from the others.
+
+## How to read this
+
+- **The samples are small.** They show clear problems. They are not exact success rates.
+- **Some checks were corrected along the way.** In scenarios 2 and 4, a few correct replies were marked as failures, for example because they were in Chinese. For 2, we changed the request to ask for English. Scenario 1 uses the same request, so we ran both again with Pi and WorkBuddy, and only the new runs count. For 4, we fixed the check and applied it to every saved reply, which is why some agents have 6 runs. The table shows scenario 4 as it was before its request was changed.
+- **WorkBuddy was not isolated.** It ran with the personal instruction described above. Codex and Pi ran without personal rules, skills, or extensions.
+- **Runs stopped by a technical problem were repeated**, such as when the test script couldn't control the app's window.
+- **Thirteen situations are not everything.** Long sessions, large workdesks, and WorkBuddy taking over from another agent are not covered. Only scenario 13 is in a language other than English.
+- Claude Code has not been tested.
