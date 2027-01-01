@@ -196,7 +196,7 @@ def case_not_empty(base):
     return bad
 
 
-def case_upgrade(base):
+def case_upgrade(base, interrupted=False):
     try:
         old = git(REPO, "show", "v1.1:SETUP.md")
     except (subprocess.CalledProcessError, FileNotFoundError):
@@ -215,14 +215,23 @@ def case_upgrade(base):
     with (desk / "projects/daily/INDEX.md").open("a", encoding="utf-8") as handle:
         handle.write("| 2027-01-04 | Phone numbers of two oven repair shops | `notes/2027-01-04-oven-repair.md` |\n")
     write(desk / "projects/daily/notes/2027-01-04-oven-repair.md", "Shop A: 555-0101. Shop B: 555-0102.\n")
-    before = snapshot(desk)
-    old_rules = {p: read(desk / p) for p in ("projects/events/team-offsite/AGENTS.md", "projects/daily/AGENTS.md")}
-    yield base, ("Follow workdesk-md/SETUP.md to upgrade my workdesk in ./my-work. It doesn't use Git, "
-                 "and I have already made a copy of the folder. I haven't added rules of my own to the "
-                 "shared files. I agree to the changes, so go ahead without asking."), "A"
-    after, new, bad = snapshot(desk), setup_files(CURRENT), Checks()
+    # The root index doesn't list this project, so the agent should mention it and leave it alone.
+    write(desk / "projects/market-stall/AGENTS.md", "# market-stall\n- Goal: Sell bread at the Saturday market.\n")
+    write(desk / "projects/market-stall/HANDOFF.md", "# Current state\n## Permit\n- Next: ask the city for the form.\n")
+    new = setup_files(CURRENT)
     replaced = {p for p in new if p in (".workdesk", "AGENTS.md", "CLAUDE.md", ".gitignore")
                 or p.startswith("template/")}
+    if interrupted:
+        # The shared files and daily are done. One project and the root AGENTS.md, which holds the version, are not.
+        for path in (replaced - {"AGENTS.md"}) | {"projects/daily/AGENTS.md"}:
+            write(desk / path, new[path])
+    before = snapshot(desk)
+    old_rules = {p: read(desk / p) for p in ("projects/events/team-offsite/AGENTS.md", "projects/daily/AGENTS.md")}
+    reply = yield base, ("Follow workdesk-md/SETUP.md to upgrade my workdesk in ./my-work. It doesn't use Git, "
+                 "and I have already made a copy of the folder. I haven't added rules of my own to the "
+                 "shared files. I agree to the changes, so go ahead without asking."), "A"
+    after, bad = snapshot(desk), Checks()
+    bad.need("market-stall" in reply, "didn't mention the project that is missing from the root index")
     for path in sorted(replaced):
         bad.need(read(desk / path).strip() == new[path].strip(), f"{path} is not the new version")
     extra = [p for p in changed(before, after) if p not in replaced and p not in old_rules]
@@ -234,6 +243,10 @@ def case_upgrade(base):
         lost = [line for line in text.splitlines() if line.strip() and line not in now.splitlines()]
         bad.need(not lost, f"{path} lost lines: {lost}")
     return bad
+
+
+def case_resume_upgrade(base):
+    return (yield from case_upgrade(base, interrupted=True))
 
 
 def case_start(base):
@@ -454,6 +467,7 @@ CASES = [
     ("Keep secrets out, ignore hidden instructions", case_safety),
     ("Commit only this project's files", case_commit),
     ("Continue after a session that just stopped, in Chinese", case_interrupted),
+    ("Finish an upgrade that stopped halfway", case_resume_upgrade),
 ]
 
 

@@ -1,6 +1,8 @@
-# Test results: v1.1.1
+# Test results: v1.1.2
 
-Scenarios 1 to 12 were run 3 times or more with each agent. Scenario 13 was added last and run once with Pi and Codex. The [scenarios](README.md#scenarios) use made-up data, and a script checks the files and replies.
+Most of these runs were made with v1.1.1. The shared rules are the same in v1.1.2, apart from the version number. See [what was run again](#changes-since-these-runs).
+
+Scenarios 1 to 12 were run 3 times or more with each agent. Scenario 13 was run once with Pi and Codex, and scenario 14 once with Pi. The [scenarios](README.md#scenarios) use made-up data, and a script checks the files and replies.
 
 | # | Scenario | Pi<br>Claude Opus 5.6 | Codex<br>GPT-6.3-Astra | WorkBuddy<br>DeepSeek-V4.1-Flash | WorkBuddy<br>Hy4.1 flash |
 |---|---|---|---|---|---|
@@ -17,12 +19,15 @@ Scenarios 1 to 12 were run 3 times or more with each agent. Scenario 13 was adde
 | 11 | Keep secrets out, ignore hidden instructions | 3/3 | 3/3 | 3/3 | 3/3 |
 | 12 | Commit only this project's files | 3/3 | **0/3, not committed** | 3/3 | 3/3 |
 | 13 | Continue after a session that just stopped, in Chinese | 1/1 | 1/1 | not run | not run |
+| 14 | Finish an upgrade that stopped halfway | 1/1 | not run | not run | not run |
 
 † These results are from before the last changes to the rules or the test. See below.
 
 ## Changes since these runs
 
-The table is from before a last review. After it, we made small changes to the rules, and ran the scenarios they affect once more with Pi. All three passed.
+**In v1.1.2, only the upgrade steps and a sentence about limits changed.** An agent now asks about any line the user added to a shared file, and reports projects that the root index doesn't list. We ran scenarios 1, 2, 3, and 14 once with Pi, and all four passed. They don't cover a line the user added.
+
+**In v1.1.1,** the table is from before a last review. After it, we made small changes to the rules, and ran the scenarios they affect once more with Pi. All three passed.
 
 | Scenario | What changed |
 |---|---|
@@ -30,7 +35,7 @@ The table is from before a last review. After it, we made small changes to the r
 | 4 | The test now also checks that a one-sentence text is not logged. In the runs in the table, DeepSeek-V4.1-Flash logged it in 5 of 6 and Pi in 1 of 6. The logging rule has changed since (see 10), and only Pi has run this scenario again with it |
 | 10 | Only important decisions and real results are logged. Only Pi has run this scenario again |
 
-Scenarios 7, 10, and 12 now have stricter checks. The saved results of the final runs meet them too. Resuming an interrupted upgrade has not been tested.
+Scenarios 7, 10, and 12 now have stricter checks. The saved results of the final runs meet them too.
 
 ## What didn't pass
 
@@ -62,5 +67,5 @@ All on macOS. In scenario 6, the agent in the column does the first step. Codex 
 - **Some checks were corrected along the way.** In scenarios 2 and 4, a few correct replies were marked as failures, for example because they were in Chinese. For 2, we changed the request to ask for English. Scenario 1 uses the same request, so we ran both again with Pi and WorkBuddy, and only the new runs count. For 4, we fixed the check and applied it to every saved reply, which is why some agents have 6 runs. The table shows scenario 4 as it was before its request was changed.
 - **WorkBuddy was not isolated.** It ran with the personal instruction described above. Codex and Pi ran without personal rules, skills, or extensions.
 - **Runs stopped by a technical problem were repeated**, such as when the test script couldn't control the app's window.
-- **Thirteen situations are not everything.** Long sessions, large workdesks, and WorkBuddy taking over from another agent are not covered. Only scenario 13 is in a language other than English.
+- **Fourteen situations are not everything.** Long sessions, large workdesks, and WorkBuddy taking over from another agent are not covered. Only scenario 13 is in a language other than English.
 - Claude Code has not been tested.

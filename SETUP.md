@@ -1,6 +1,6 @@
 # WorkDesk-MD Setup Guide
 
-Version: v1.1.1
+Version: v1.1.2
 
 This file sets up a personal workdesk: one folder of plain Markdown where AI agents do your work, remember where you left off, and find what you did before.
 
@@ -83,7 +83,7 @@ Git is optional. Without it, the workdesk works on one computer and has no versi
 
 ## 4. Limits
 
-- The rules are instructions, not enforcement. How well they are followed depends on the model, so use the most capable one you have. Even then, agents sometimes miss one. Saying "wrap up" catches most of what slips through.
+- The rules are instructions, not enforcement. How well they are followed depends on the model, so use the most capable one you have. Even then, agents sometimes miss one. Saying "wrap up" makes the agent go over the records again, but it can still miss something.
 - Some agents need permission to commit, or to change files in the root from inside a project folder. Approve the request, or make the change yourself.
 - Some agents only read a file with their own name, such as `GEMINI.md`. Add that file next to each `AGENTS.md`, with one line: "Read AGENTS.md in this folder and follow it."
 - Slides and images can't be searched by content. Finding them depends on their summaries.
@@ -112,7 +112,7 @@ Git is optional. Without it, the workdesk works on one computer and has no versi
 
 **Step 3: Create the files.** Create the 14 files under "File contents". Put what the user said in Step 2 into `ME.md`, in their own words. Don't add to it or restructure it.
 
-**Step 4: Set up Git, if the user wants it.** Git is optional. If it is installed and the user hasn't declined, run `git init` in the workdesk folder and commit all files with the message `init: WorkDesk-MD v1.1.1`. If Git is not installed or the user doesn't want it, skip this step and mention that there will be no version history or sync. If Git has no identity configured or lacks permission, tell the user how to fix it. Don't change the global Git configuration.
+**Step 4: Set up Git, if the user wants it.** Git is optional. If it is installed and the user hasn't declined, run `git init` in the workdesk folder and commit all files with the message `init: WorkDesk-MD v1.1.2`. If Git is not installed or the user doesn't want it, skip this step and mention that there will be no version history or sync. If Git has no identity configured or lacks permission, tell the user how to fix it. Don't change the global Git configuration.
 
 **Step 5: Check the result.** Go through section 8 and report honestly.
 
@@ -131,7 +131,7 @@ This folder is the root of a WorkDesk-MD workdesk. Agents look for this file to 
 ### File: `AGENTS.md`
 
 ```markdown
-<!-- WorkDesk-MD v1.1.1. Shared rules. Keep personal preferences in ME.md. -->
+<!-- WorkDesk-MD v1.1.2. Shared rules. Keep personal preferences in ME.md. -->
 # Shared rules
 
 The folder containing this file and `.workdesk` is the workdesk root, called "the root" below. "I" and "me" mean the owner of the workdesk.
@@ -332,9 +332,9 @@ Use this section only when the user asks to upgrade. The ground rules in section
 
 1. Read the version in the first line of the workdesk's `AGENTS.md`. If it matches this guide, say so and stop.
 2. Make sure there is a way back. With Git, ask the user to commit any open changes first. Without Git, ask the user to copy the folder.
-3. Compare `AGENTS.md`, `CLAUDE.md`, `.gitignore`, and everything in `template/` with section 7, and tell the user what will change. If a line looks like the user's own rule, ask whether to keep it in place or move it to `ME.md`.
+3. Compare `AGENTS.md`, `CLAUDE.md`, `.gitignore`, and everything in `template/` with section 7, and tell the user what will change. If a line looks like the user's own, ask whether to keep it. A rule can stay in place or move to `ME.md`. A line in `.gitignore` can only stay in place.
 4. After the user agrees, create `.workdesk` in the root if it is missing, and replace those files, except the root `AGENTS.md`, with the contents in section 7, plus any lines the user chose to keep.
-5. In the `AGENTS.md` of every project listed in the root `INDEX.md`, including `daily`, make sure the "Before your first reply" block below the title matches the one in `template/AGENTS.md`: add it if it is missing, update it if it is older. Change nothing else there.
+5. In the `AGENTS.md` of every project listed in the root `INDEX.md`, including `daily`, make sure the "Before your first reply" block below the title matches the one in `template/AGENTS.md`: add it if it is missing, update it if it is older. Change nothing else there. If a folder under `projects/` has a `HANDOFF.md` but isn't listed in the root `INDEX.md`, leave it alone, tell the user, and ask what to do with it.
 6. Replace the root `AGENTS.md` last, in the same way. It holds the version, so if an upgrade stops halfway, running it again finishes the work.
 7. Don't write to any other file, not even to put back the same content. `ME.md`, `INDEX.md`, `HANDOFF.md`, `decisions.md`, `log/`, `notes/`, `materials/`, and `outputs/` hold the user's work. This includes `projects/daily/`: the files section 7 lists for it are only for a new workdesk.
-8. Read the changed files back and report. If the workdesk uses Git, commit with the message `upgrade: WorkDesk-MD v1.1.1`.
+8. Read the changed files back and report. If the workdesk uses Git, commit with the message `upgrade: WorkDesk-MD v1.1.2`.

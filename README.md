@@ -133,7 +133,7 @@ When you start in a project, the agent reads your rules and where things stand. 
 
 ## Tests and limits
 
-**The rules are instructions, not guarantees.** Agents sometimes miss a step. We tested Pi, Codex, and WorkBuddy on macOS in up to [13 common situations](tests/README.md) and [publish the results, failures included](tests/RESULTS.md). In one, the handoff said a report hadn't been started. The agent found the finished report and corrected the handoff.
+**The rules are instructions, not guarantees.** Agents sometimes miss a step. We tested Pi, Codex, and WorkBuddy on macOS in up to [14 common situations](tests/README.md) and [publish the results, failures included](tests/RESULTS.md). In one, the handoff said a report hadn't been started. The agent found the finished report and corrected the handoff.
 
 Windows, Claude Code, long sessions, and very large workdesks are not tested. WorkDesk-MD doesn't replace a software project's repository, and it isn't a shared team wiki.
 
