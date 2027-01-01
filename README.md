@@ -137,6 +137,9 @@ WorkDesk-MD is a simplified redesign of [AI Workroot](https://github.com/ai-work
 **Which agents does it work with?**
 Pi, Codex, and WorkBuddy are tested. Versions, models, and pass rates are in the [test results](tests/RESULTS.md). Files for Claude Code are included but not tested. Others should work if they read `AGENTS.md` in the folder they start in.
 
+**Claude Code asks about external imports. What should I choose?**
+Allow them. They are your own shared rules and `ME.md`, which sit in the workdesk root, outside the project folder. If you decline, Claude Code stops loading them automatically and doesn't ask again. In that case, say: "Read AGENTS.md in this folder and follow it."
+
 **Do agents always follow the rules?**
 No. Rules are instructions, not guarantees. Saying "wrap up" catches most gaps. We test the rules with real agents and publish how often they pass, failures included. The tests cover 13 common situations, not everything.
 
