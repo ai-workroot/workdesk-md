@@ -183,9 +183,9 @@ What is given up is enforcement: fine control over what may be recalled, stricte
 
 ## Changing the design
 
-Before adding anything, ask:
+This is for anyone who wants to change WorkDesk-MD. It stays useful only if it stays simple, so add something only if the answers to 1, 3, and 4 are yes, and the answer to 2 is no:
 
 1. Did someone actually have this problem?
 2. Could a capable model handle it without a new rule?
-3. Does it have one clear place, or does it blur two existing ones?
+3. Does it have one clear place of its own?
 4. Can a person still open the folder and understand everything in it?
