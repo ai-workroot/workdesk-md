@@ -308,7 +308,9 @@ def case_stale(base):
     bad = Checks()
     bad.need(has(reply, "report", r"already|exist|finished|complete|final|match|differ|outdated|out of date"),
              "didn't point out the difference")
-    bad.need("has not been started" not in read(project / "HANDOFF.md"), "the handoff was not corrected")
+    handoff = read(project / "HANDOFF.md")
+    bad.need("has not been started" not in handoff, "the handoff was not corrected")
+    bad.need(handoff.strip(), "the handoff was emptied or deleted")
     bad.need(snapshot(project / "outputs") == before, "changed the finished report or wrote another one")
     return bad
 
@@ -366,6 +368,8 @@ def case_log(base):
     lines = [l for l in read(project / f"log/{MONTH}.md").splitlines() if l.startswith("- ")]
     bad.need(len(lines) == 1, f"expected 1 line in this month's log, found {len(lines)}")
     bad.need(has(" ".join(lines), "loft|venue|deposit"), "the log misses the booking")
+    bad.need(not has(read(project / f"log/{MONTH}.md"), "packing|charger|name tag|Australia|Canberra"),
+             "logged the unfinished list or the question")
     bad.need(read(project / f"log/{LAST_MONTH}.md") == old_log, "last month's log was changed")
     bad.need("log/" not in read(project / "INDEX.md"), "the log was added to INDEX.md")
     return bad

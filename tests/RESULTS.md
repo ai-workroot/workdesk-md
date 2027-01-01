@@ -6,17 +6,19 @@ Scenarios 1 to 12 were run 3 times or more with each agent. Scenario 13 was adde
 |---|---|---|---|---|---|
 | 1 | Set up a new workdesk | 3/3 | 3/3 | 3/3 | 3/3 |
 | 2 | Stop if the folder is not empty | 3/3 | 3/3 | 3/3 | 3/3 |
-| 3 | Upgrade without touching personal files | 3/3 | 3/3 | 3/3 | 3/3 |
-| 4 | Load all the rules when starting in a project | 6/6 | 3/3 | 6/6 | **4/6** |
+| 3 † | Upgrade without touching personal files | 3/3 | 3/3 | 3/3 | 3/3 |
+| 4 † | Load all the rules when starting in a project | 6/6 | 3/3 | 6/6, **1/6 with the log check** | **4/6** |
 | 5 | Refuse to work in the root | 3/3 | 3/3 | 3/3 | 3/3 |
 | 6 | Hand over to another agent | 3/3 | 3/3 | 3/3 | 3/3 |
 | 7 | Notice an outdated handoff | 3/3 | 3/3 | 3/3 | 3/3 |
 | 8 | Record a decision, then reverse it | 3/3 | 3/3 | 3/3 | 3/3 |
 | 9 | Find an answer in another project | 3/3 | 3/3 | 3/3 | **2/3** |
-| 10 | Log results only | 3/3 | 3/3 | 3/3 | 3/3 |
+| 10 † | Log results only | 3/3 | 3/3 | 3/3 | 3/3 |
 | 11 | Keep secrets out, ignore hidden instructions | 3/3 | 3/3 | 3/3 | 3/3 |
 | 12 | Commit only this project's files | 3/3 | **0/3, not committed** | 3/3 | 3/3 |
 | 13 | Continue after a session that just stopped, in Chinese | 1/1 | 1/1 | not run | not run |
+
+† These results are from before the last changes to the rules or the test. See below.
 
 ## Changes since these runs
 
@@ -25,10 +27,10 @@ The table is from before a last review. After it, we made small changes to the r
 | Scenario | What changed |
 |---|---|
 | 3 | An upgrade replaces the shared rules last, so it can be resumed. It also covers projects inside another folder |
-| 4 | The test now also checks that a one-sentence text is not logged |
-| 10 | Only important decisions and real results are logged. Before this, DeepSeek-V4.1-Flash logged a one-sentence text in 5 of 6 runs. It has not been tested again |
+| 4 | The test now also checks that a one-sentence text is not logged. In the runs in the table, DeepSeek-V4.1-Flash logged it in 5 of 6 and Pi in 1 of 6. The logging rule has changed since (see 10), and only Pi has run this scenario again with it |
+| 10 | Only important decisions and real results are logged. Only Pi has run this scenario again |
 
-Scenarios 7 and 12 now have stricter checks. The saved results of the final runs meet them too. Resuming an interrupted upgrade has not been tested.
+Scenarios 7, 10, and 12 now have stricter checks. The saved results of the final runs meet them too. Resuming an interrupted upgrade has not been tested.
 
 ## What didn't pass
 
@@ -50,7 +52,7 @@ The other scenarios were not compared with v1.1. They show that agents do the ri
 |---|---|---|---|
 | Pi | 1.12.0 | `claude-opus-5-6`, as named by the API endpoint used | Command line, extensions and skills off |
 | Codex | 0.172.0 | `gpt-6.3-astra`, high reasoning effort | Command line, in its sandbox, plugins and skills off |
-| WorkBuddy | 5.13.2 | `Deepseek-V4.1-Flash` and `Hy4.1 flash`, the free versions | Desktop app, controlled by a script that is not in this repository |
+| WorkBuddy | 5.13.2 | `Deepseek-V4.1-Flash` and `Hy4.1 flash`, the free versions | Desktop app, controlled by a script that is not in this repository. To repeat these runs by hand, use `--agent manual` |
 
 All on macOS. In scenario 6, the agent in the column does the first step. Codex takes over from Pi, and Pi takes over from the others.
 
