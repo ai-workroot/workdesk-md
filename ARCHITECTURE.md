@@ -133,7 +133,11 @@ Continue ► any agent, any day, begins again at Start
 
 **From temporary to lasting.** Most of a conversation is not worth keeping. What matters moves out of it by kind: a choice to `decisions.md`, a verified lesson to `notes/`, a result to `outputs/` and `log/`. When a task ends, it leaves the handoff. The handoff stays short because lasting things have another home.
 
-**Finding.** The agent reads summaries first, this project's and then the others', and opens the files that match. Full-text search is the fallback. Good summaries do the work that a search engine or vector database would otherwise do.
+**Finding.** The rules say where to look first and what a good answer needs, not how to search. The agent finds the entries that matter, in this project and then the others, and opens only those files. It doesn't load a long index whole. Good summaries do much of the work that a search engine or vector database would otherwise do.
+
+**Record carefully, search freely.** A reason or a source that nobody wrote down can't be recovered later. Ways of searching can change at any time, and they improve with every model. So the rules are strict about what is saved and where, and leave the searching to the agent.
+
+**Limits for later choices.** A decision such as "no work on weekends" is easy to miss in a long list, because nobody thinks of searching for it. It also goes into the project's `AGENTS.md` in one line, which is read at every start.
 
 **Reusing.** A file used everywhere stays where it is and is registered in the root `INDEX.md`. There is one copy, and every project can find it.
 
@@ -144,7 +148,7 @@ Continue ► any agent, any day, begins again at Start
 | Choice | Why | Cost |
 |---|---|---|
 | Plain text, no software | Nothing to install, and any agent can use it | Rules can't be enforced |
-| Summaries instead of a database | You can read and fix them | Slows down with hundreds of entries in one index |
+| Summaries instead of a database | You can read and fix them | What is found depends on how well the summaries are written |
 | Work only inside projects | Keeps contexts apart and loads the right rules | You start the agent in a specific folder |
 | A handoff with only the current state | Quick to read and easy to trust | History has to be kept elsewhere |
 | A log of results, not activity | Short enough to be useful later | Small steps can't be reconstructed |

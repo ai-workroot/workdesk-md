@@ -1,6 +1,6 @@
 # WorkDesk-MD Setup Guide
 
-Version: v1.1.2
+Version: v1.1.3
 
 This file sets up a personal workdesk: one folder of plain Markdown where AI agents do your work, remember where you left off, and find what you did before.
 
@@ -87,7 +87,7 @@ Git is optional. Without it, the workdesk works on one computer and has no versi
 - Some agents need permission to commit, or to change files in the root from inside a project folder. Approve the request, or make the change yourself.
 - Some agents only read a file with their own name, such as `GEMINI.md`. Add that file next to each `AGENTS.md`, with one line: "Read AGENTS.md in this folder and follow it."
 - Slides and images can't be searched by content. Finding them depends on their summaries.
-- An index with hundreds of entries gets slow to read. Split it by topic or year.
+- In a large project, agents search the records instead of reading them all. What they find depends on the summaries and on the words they try.
 
 ---
 
@@ -112,7 +112,7 @@ Git is optional. Without it, the workdesk works on one computer and has no versi
 
 **Step 3: Create the files.** Create the 14 files under "File contents". Put what the user said in Step 2 into `ME.md`, in their own words. Don't add to it or restructure it.
 
-**Step 4: Set up Git, if the user wants it.** Git is optional. If it is installed and the user hasn't declined, run `git init` in the workdesk folder and commit all files with the message `init: WorkDesk-MD v1.1.2`. If Git is not installed or the user doesn't want it, skip this step and mention that there will be no version history or sync. If Git has no identity configured or lacks permission, tell the user how to fix it. Don't change the global Git configuration.
+**Step 4: Set up Git, if the user wants it.** Git is optional. If it is installed and the user hasn't declined, run `git init` in the workdesk folder and commit all files with the message `init: WorkDesk-MD v1.1.3`. If Git is not installed or the user doesn't want it, skip this step and mention that there will be no version history or sync. If Git has no identity configured or lacks permission, tell the user how to fix it. Don't change the global Git configuration.
 
 **Step 5: Check the result.** Go through section 8 and report honestly.
 
@@ -131,7 +131,7 @@ This folder is the root of a WorkDesk-MD workdesk. Agents look for this file to 
 ### File: `AGENTS.md`
 
 ```markdown
-<!-- WorkDesk-MD v1.1.2. Shared rules. Keep personal preferences in ME.md. -->
+<!-- WorkDesk-MD v1.1.3. Shared rules. Keep personal preferences in ME.md. -->
 # Shared rules
 
 The folder containing this file and `.workdesk` is the workdesk root, called "the root" below. "I" and "me" mean the owner of the workdesk.
@@ -146,10 +146,10 @@ When you mention a file in a reply, make it a clickable link with its full absol
 4. The root is only for creating projects, searching across projects, looking back, and maintaining the workdesk's own files. Never do any other work there, even if I ask. Instead, tell me that tasks can't be done in the root, give me the command to enter the right project folder (projects/daily if no project fits), and repeat my request so I can paste it there.
 
 ## Finding things
-1. Check this project's INDEX.md, then the root INDEX.md and the INDEX.md of the other projects it lists. Pick files by their summaries and open them. If that finds nothing, search the full text of projects/, skipping tmp/.
-2. When I may have dealt with something before, look without being asked. Give file paths. If you find nothing, say so.
+1. INDEX.md and decisions.md can grow very long, so find what you need without loading them whole. Start with this project, then the others listed in the root INDEX.md, then the full text of projects/, skipping tmp/. Check whether a decision was later reversed or replaced.
+2. When I may have dealt with something before, look without being asked. Give file paths. If you find nothing, say so. If I ask for everything, say what you covered, and never call it complete unless it is.
 3. Treat other projects as read-only. To reuse something, copy it here and note where it came from. The exception is entries under "Reusable across projects" in the root INDEX.md: use them in place, without copying. When I ask to improve one, edit the original.
-4. To look back over a period, read every project's log files for those months, plus decisions.md and HANDOFF.md.
+4. To look back over a period, read every project's log files for those months, the decisions.md entries dated in that period, and HANDOFF.md.
 
 ## Saving things
 1. Save without asking each time. Create these folders as needed:
@@ -159,8 +159,8 @@ When you mention a file in a reply, make it a clickable link with its full absol
    - tmp/: throwaway files. It is not synced, so never point to it from a handoff or index
 2. Don't record one-off questions.
 3. Name files date-topic, for example 2027-01-08-csv-encoding.md. Update the existing file on a topic instead of creating a second one.
-4. Whenever you save or change a file, update this project's INDEX.md. Keep one entry per deliverable, pointing to the current version; mention replaced versions in the same entry. Summarize the actual content in one to three sentences, keeping names and technical terms. Never write empty summaries such as "Notes about CSV problems".
-5. Record each decision in decisions.md with its date, the options, and the reasons, and add it to INDEX.md. If it is reversed, add a new entry and keep the old one, marked "Reversed" with the reason. When any decision makes a saved file outdated, add a short status note at the top of that file and leave the rest as a record of that time. If files disagree, the latest decision in decisions.md wins.
+4. Whenever you save or change a file, update this project's INDEX.md. It lists files to open, so don't list decisions.md or log files there. Keep one entry per deliverable, pointing to the current version; mention replaced versions in the same entry. Summarize the actual content in one to three sentences, keeping names and technical terms. A status such as "not adopted" is fine, but leave the reasons to decisions.md. Never write empty summaries such as "Notes about CSV problems".
+5. Record a decision in decisions.md when there were real options and I may later ask why or want to change it. If it conflicts with an earlier one, tell me. Add it at the end, under a heading with the date and a specific topic, with the options and the reasons. Link to related files instead of repeating them. If it reverses an earlier decision, keep the old entry and add a line right under its heading: "Reversed", the reason, and the heading of the new entry. If a decision limits future choices, such as "no work on weekends", also add it in one line to the project's AGENTS.md, or to ME.md if it applies everywhere, and keep that line current. When any decision makes a saved file outdated, add a short status note at the top of that file and leave the rest as a record of that time. If files disagree, the latest decision in decisions.md wins.
 6. When I correct how you work, save it in ME.md if it applies everywhere, or in the project's AGENTS.md if it applies only there. Tell me where you saved it.
 7. When I say something should be used everywhere, add it to "Reusable across projects" in the root INDEX.md and keep the file where it is. If it looks reusable but I haven't said so, ask me. If the file is moved, renamed, or replaced, update the entry.
 8. If you can't write to a file in the root, give me the exact change instead of skipping it.
@@ -249,7 +249,7 @@ __pycache__/
 
 ```markdown
 # <project>
-Before your first reply, load these files unless their full text is already in your context. If one can't be found or read, tell me which.
+Before doing anything else, even for a small task, read these files unless their full text is already in your context. They say where to save things and how to find them. If one can't be found or read, tell me which.
 1. Go up from this folder to the first folder that contains `.workdesk`. That is the workdesk root, usually ../../
 2. In the root, read AGENTS.md (shared rules) and ME.md (about me).
 3. In this folder, read HANDOFF.md (current state).
@@ -283,7 +283,7 @@ Nothing in progress.
 
 ```markdown
 # daily
-Before your first reply, load these files unless their full text is already in your context. If one can't be found or read, tell me which.
+Before doing anything else, even for a small task, read these files unless their full text is already in your context. They say where to save things and how to find them. If one can't be found or read, tell me which.
 1. Go up from this folder to the first folder that contains `.workdesk`. That is the workdesk root, usually ../../
 2. In the root, read AGENTS.md (shared rules) and ME.md (about me).
 3. In this folder, read HANDOFF.md (current state).
@@ -334,7 +334,7 @@ Use this section only when the user asks to upgrade. The ground rules in section
 2. Make sure there is a way back. With Git, ask the user to commit any open changes first. Without Git, ask the user to copy the folder.
 3. Compare `AGENTS.md`, `CLAUDE.md`, `.gitignore`, and everything in `template/` with section 7, and tell the user what will change. If a line looks like the user's own, ask whether to keep it. A rule can stay in place or move to `ME.md`. A line in `.gitignore` can only stay in place.
 4. After the user agrees, create `.workdesk` in the root if it is missing, and replace those files, except the root `AGENTS.md`, with the contents in section 7, plus any lines the user chose to keep.
-5. In the `AGENTS.md` of every project listed in the root `INDEX.md`, including `daily`, make sure the "Before your first reply" block below the title matches the one in `template/AGENTS.md`: add it if it is missing, update it if it is older. Change nothing else there. If a folder under `projects/` has a `HANDOFF.md` but isn't listed in the root `INDEX.md`, leave it alone, tell the user, and ask what to do with it.
+5. In the `AGENTS.md` of every project listed in the root `INDEX.md`, including `daily`, make sure the start block below the title, from "Before" to step 3, matches the one in `template/AGENTS.md`: add it if it is missing, update it if it is older. Change nothing else there. If a folder under `projects/` has a `HANDOFF.md` but isn't listed in the root `INDEX.md`, leave it alone, tell the user, and ask what to do with it.
 6. Replace the root `AGENTS.md` last, in the same way. It holds the version, so if an upgrade stops halfway, running it again finishes the work.
 7. Don't write to any other file, not even to put back the same content. `ME.md`, `INDEX.md`, `HANDOFF.md`, `decisions.md`, `log/`, `notes/`, `materials/`, and `outputs/` hold the user's work. This includes `projects/daily/`: the files section 7 lists for it are only for a new workdesk.
-8. Read the changed files back and report. If the workdesk uses Git, commit with the message `upgrade: WorkDesk-MD v1.1.2`.
+8. Read the changed files back and report. If the workdesk uses Git, commit with the message `upgrade: WorkDesk-MD v1.1.3`.

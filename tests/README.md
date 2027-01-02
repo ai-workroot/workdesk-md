@@ -47,6 +47,17 @@ Use `--model` and `--effort` to choose a model, and `--second` to choose the age
 - The test workdesks go in a temporary folder and contain only made-up data. They are kept so you can look at them.
 - The tests turn off your own Codex and Pi skills and extensions, because they can change the results.
 
+## Large projects
+
+`large.py` fills one project with made-up records, up to 2,000 index entries and 800 decisions. It then gives the agent ten tasks in a row, each in a new session. Later tasks depend on what earlier ones saved: file raw material, write a decision paper, decide, reverse the decision, update an old file, write a guide, brief a successor, answer questions about old records, find every record on a topic, and record a standing rule.
+
+```bash
+python3 tests/large.py --check                     # check the data and the tests, no agent needed
+python3 tests/large.py --agent pi --level large    # ten requests. Also: small, medium
+```
+
+Every task also checks that no earlier entry, decision, or file was damaged. `--theme catalog` runs the same tasks with a different story.
+
 ## Change a rule
 
 Run only what the change can affect, once. If something fails, run it twice more to see whether it was chance.
@@ -56,6 +67,7 @@ Run only what the change can affect, once. If something fails, run it twice more
 | README, ARCHITECTURE, or the web page | `--check` only |
 | Setup or upgrade steps | Scenarios 1 to 3 and 14, with one agent |
 | One shared rule | The one to three scenarios it affects, with one agent |
+| How agents find or record things | Scenarios 8 and 9, and `large.py` at the large level |
 | How agents start and load the rules | Scenarios 4, 5, and 6, with two different agents |
 | Most of the rules, or the main model | Every scenario with one agent, and scenario 4 with a second |
 

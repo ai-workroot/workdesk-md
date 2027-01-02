@@ -1,6 +1,28 @@
-# Test results: v1.1.2
+# Test results: v1.1.3
 
-Most of these runs were made with v1.1.1. The shared rules are the same in v1.1.2, apart from the version number. See [what was run again](#changes-since-these-runs).
+There are two sets of results. [Large projects](#large-projects) were tested with the v1.1.3 rules. The [common situations](#common-situations) were mostly tested with v1.1.1 and **were not run again with the final v1.1.3 rules**. See [what changed since](#changes-since-these-runs).
+
+## Large projects
+
+One project with 2,000 index entries and 800 decisions, filled with made-up records. The agent gets ten tasks in a row, each in a new session. See [how it works](README.md#large-projects).
+
+| Story | DeepSeek-V4.1-Flash | Hy4.1 flash |
+|---|---|---|
+| Choosing a client portal | 10/10 | 10/10 |
+| Printing a catalog | 9/9, the last task was not run | 10/10 |
+
+Both are free models, used in WorkBuddy 5.13.2 on macOS. **Use a more capable model if you can.** We have not tested one at this size.
+
+- **Nothing was damaged**, and no agent loaded the long `INDEX.md` or `decisions.md` whole.
+- **Finding everything worked.** Asked for all records about bicycles and noise, which are filed as "bike storage" and "sound insulation", both models found all 124, in both stories.
+- **Shorter rules were enough.** A more detailed draft told agents how to search. At this size it passed 29 of 32 tasks. All three failures were the same: the agent didn't notice that a choice broke an earlier decision. The final rules drop those instructions, and also keep such limits in the project's `AGENTS.md`. The agents then noticed it in 4 of 4 runs. Both things changed together, so we can't say which one helped. The test data already had the limit in `AGENTS.md`.
+- **They don't save tokens.** In the eight tasks that both versions ran, the shorter rules used 7% to 36% more input at the median. Each story was run once per model, so part of this may be chance.
+- **A complete search costs more.** Finding all 124 records added about 56,000 to 117,000 input tokens to the session. For the other tasks, the median was about 31,000 to 55,000.
+- **Three results were corrected by hand.** The script had marked good work as failed, for example because a briefing said "photos" and not "pictures". We checked the files and fixed the script.
+
+Not tested: many projects, Claude or GPT at this size, and smaller sizes with the final rules.
+
+## Common situations
 
 Scenarios 1 to 12 were run 3 times or more with each agent. Scenario 13 was run once with Pi and Codex, and scenario 14 once with Pi. The [scenarios](README.md#scenarios) use made-up data, and a script checks the files and replies.
 
@@ -24,6 +46,8 @@ Scenarios 1 to 12 were run 3 times or more with each agent. Scenario 13 was run 
 † These results are from before the last changes to the rules or the test. See below.
 
 ## Changes since these runs
+
+**In v1.1.3, the rules for finding and recording changed, and so did the start block that loads the rules.** DeepSeek-V4.1-Flash ran scenarios 4, 5, 6, 8, 9, 10, and 12 once with an earlier draft, and all seven passed. None of the 14 scenarios, including the upgrade, has been run with the final wording.
 
 **In v1.1.2, only the upgrade steps and a sentence about limits changed.** An agent now asks about any line the user added to a shared file, and reports projects that the root index doesn't list. We ran scenarios 1, 2, 3, and 14 once with Pi, and all four passed. They don't cover a line the user added.
 
@@ -67,5 +91,5 @@ All on macOS. In scenario 6, the agent in the column does the first step. Codex 
 - **Some checks were corrected along the way.** In scenarios 2 and 4, a few correct replies were marked as failures, for example because they were in Chinese. For 2, we changed the request to ask for English. Scenario 1 uses the same request, so we ran both again with Pi and WorkBuddy, and only the new runs count. For 4, we fixed the check and applied it to every saved reply, which is why some agents have 6 runs. The table shows scenario 4 as it was before its request was changed.
 - **WorkBuddy was not isolated.** It ran with the personal instruction described above. Codex and Pi ran without personal rules, skills, or extensions.
 - **Runs stopped by a technical problem were repeated**, such as when the test script couldn't control the app's window.
-- **Fourteen situations are not everything.** Long sessions, large workdesks, and WorkBuddy taking over from another agent are not covered. Only scenario 13 is in a language other than English.
+- **Fourteen situations are not everything.** Long sessions, workdesks with many projects, and WorkBuddy taking over from another agent are not covered. Only scenario 13 is in a language other than English.
 - Claude Code has not been tested.

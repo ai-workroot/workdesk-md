@@ -135,7 +135,9 @@ When you start in a project, the agent reads your rules and where things stand. 
 
 **The rules are instructions, not guarantees.** Agents sometimes miss a step. We tested Pi, Codex, and WorkBuddy on macOS in up to [14 common situations](tests/README.md) and [publish the results, failures included](tests/RESULTS.md). In one, the handoff said a report hadn't been started. The agent found the finished report and corrected the handoff.
 
-Windows, Claude Code, long sessions, and very large workdesks are not tested. WorkDesk-MD doesn't replace a software project's repository, and it isn't a shared team wiki.
+**It also holds up in a large project.** With 2,000 index entries and 800 decisions in one project, two free models passed all 39 tasks we gave them, without loading the long files whole. Use the most capable model you have.
+
+Windows, Claude Code, long sessions, and workdesks with many projects are not tested. WorkDesk-MD doesn't replace a software project's repository, and it isn't a shared team wiki.
 
 ## FAQ
 
