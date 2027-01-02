@@ -1,14 +1,12 @@
 # WorkDesk-MD
 
-### Your work with AI should add up.
+### Start a new AI session without explaining everything again
 
-You do more and more of your work with AI. But unfinished tasks, past decisions, and answers you worked hard for end up scattered, and new work rarely builds on them.
-
-WorkDesk-MD gives your AI agent a clear way to keep it all together, in one folder on your computer. Your agent updates it as you work.
+WorkDesk-MD is a folder on your computer. Your AI agent keeps progress, decisions, and the reasons there, and reads them before it starts.
 
 - **Tasks continue.** Tomorrow, pick up where you left off, with a clear next step.
 - **Decisions can be traced.** Weeks later, see what you chose, why, and whether it still stands.
-- **Knowledge builds up.** In your next project, reuse a fix, a checklist, or a draft, without remembering where you saved it.
+- **Lessons carry over.** In your next project, use what you learned in this one.
 
 It works the same way whether you stay with one agent or move between several.
 
@@ -18,64 +16,40 @@ There is no app to install. Give one file to your agent, and it sets everything 
 
 ## Why it matters
 
-A plan changes. A decision depends on an earlier one. Something you learned in March is useful again in June.
+When a session ends, the result is usually saved. The reasons, the rules you set, and what's still open often stay in a closed chat. Without a record, the same questions keep coming back:
 
-Your AI may remember parts of it, and the old chats may still be there. But which decision still stands? What was actually done, and what was only discussed? Where is the version you can reuse?
-
-Without a clear record, you explain the background again, reopen settled questions, and solve the same problem twice.
+| You say | Without it | With it |
+|---|---|---|
+| **Two weeks later**<br>"Why is it only one page?" | "I can see the page, but not the reason. Maybe to save time?"<br>**You get a guess.** | "Nobody read the long one, so you cut it on January 4."<br>`decisions.md` |
+| **A month later**<br>"Put the full background section back." | "Done. It's four pages now."<br>**The old problem is back, and nobody noticed.** | "That goes against your one-page decision. Do you want to change it, or should I link to the background instead?"<br>`decisions.md` |
+| **In another project**<br>"Write an update for the client." | "Here it is, four pages."<br>**You learn the same lesson twice.** | "Nobody read your last long update, so I kept this one to a page."<br>`team-update/decisions.md` |
+| **In another AI tool**<br>"Continue with the draft." | "Which draft?"<br>**What the old tool knew stays in the old tool.** | "Draft 2, one page. I'll add the missing numbers."<br>`HANDOFF.md` |
 
 WorkDesk-MD is for any work that takes more than one session: managing a team, studying, research, writing, consulting, or planning something at home.
 
 ## See it work
 
-### Tasks continue
+On Monday, you cut a draft to one page because nobody read the long one. Before you leave, you say:
 
-You're planning a team offsite for 20 people in May 2027, with a budget of $4,000. You tell your agent:
+> I'll get the numbers tomorrow. From now on, I read every draft before it goes out. **Wrap up.**
 
-> The lake house (\$1,500) is fully booked in May, so that's out. The city loft (\$2,200) is available and has the projector we need. Let's go with the loft. Catering is still open. **Wrap up.**
+By then, your agent has written down what the next session needs:
 
-The agent saves the decision and updates the *handoff*, a short note on where things stand:
+| File | What it says |
+|---|---|
+| `HANDOFF.md` | Now: draft 2, one page. Next: add the missing numbers |
+| `decisions.md` | One page, not the full version, because nobody read the long one |
+| `AGENTS.md` | Always: I read it before it goes out |
 
-- **Chosen:** city loft, $2,200. No booking on record.
-- **Budget left:** $1,800 for catering and everything else.
-- **Next:** pick a date, book the loft, then arrange catering.
+On Tuesday, you start a new session in the same folder:
 
-The next day, you start a new session in the same folder:
+> **Continue with the draft.**
 
-> **Continue where we left off.**
+> Draft 2 is one page now, because nobody read the long one. The numbers are still missing, so I'll add those next. You'll read it before it goes out.
 
-> The $2,200 city loft was chosen, but there's no booking on record. I've prepared a booking inquiry. Nothing has been sent.
->
-> Which May 2027 date would you prefer, and do you have the loft's booking link or contact details?
+Without the folder, you would be the one explaining all of that.
 
-### Decisions can be traced
-
-Later, while working on something else, you ask:
-
-> **Why did we pick the city loft for the offsite?**
-
-> Because it was available in May 2027 and had the projector we needed. The cheaper lake house was fully booked.
->
-> Source: `team-offsite/decisions.md`
-
-### Knowledge builds up
-
-In a project about your garden, an old problem comes back:
-
-> **Have I dealt with the router dropping connections before? What fixed it?**
-
-> Yes, you have, in the `home-network` project:
->
-> - **Cause:** the 5 GHz channel width was set to 160 MHz.
-> - **Fix:** setting it to 80 MHz. Your note says it was then stable for two weeks.
->
-> If it's dropping again, first check that the 5 GHz width is still 80 MHz, as a firmware update or reset may have changed it.
->
-> Source: `home-network/notes/2026-11-14-router-drops.md`
-
-None of these sessions saw the earlier conversations. Everything they needed was in the folder.
-
-<sub>Real replies from separate tests with made-up data, shortened and lightly edited. Codex took over the offsite from Pi. Pi found the router fix.</sub>
+<sub>The examples here and above are illustrations. Some agents have their own memory, so what yours recalls may differ. For how real agents did, see the [test results](tests/RESULTS.md).</sub>
 
 ## Get started
 
@@ -91,22 +65,21 @@ Follow ./SETUP.md to set up my personal workdesk in ./my-work
 
 Tell it about yourself, as much or as little as you like. The agent does the rest. If your computer has Git, it also starts a version history, which stays on your computer. Say "skip Git" if you don't want it.
 
-### 2. Try it with something small
+### 2. Check that it remembers
 
-Start your agent in `my-work/projects/daily`, the place for small tasks, and say:
+Start your agent in `my-work/projects/daily`, the place for small tasks. Tell it something you decided, why, and what's still open. Then say:
 
 ```text
-I chose the library for our workshop because it's near the station.
-We still need a date. Wrap up.
+Wrap up
 ```
 
-Then start a **new session in the same folder** and ask:
+Start a **new session in the same folder** and ask:
 
 ```text
 Continue. What did we decide, why, and what's still open?
 ```
 
-It should know about the library, the reason, and the missing date. Its first reply should also list the files it has read. If it doesn't, say: "Read AGENTS.md in this folder and follow it."
+If it tells you all three, it works. Its first reply should also list the files it has read. If it doesn't, say: "Read AGENTS.md in this folder and follow it."
 
 ### 3. Start your own project
 
@@ -172,7 +145,7 @@ AI Workroot is no longer actively maintained, but anyone is welcome to use the c
 
 Try it on a real task, then come back a few days later. **What did you still have to explain?** Tell us which agent and model you used and what went wrong. Please remove private information first.
 
-If WorkDesk-MD helps your work add up, a star helps other people find it.
+If WorkDesk-MD saves you from explaining things again, a star helps other people find it.
 
 ## License
 
